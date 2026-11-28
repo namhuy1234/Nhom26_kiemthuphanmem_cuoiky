@@ -1,0 +1,46 @@
+# Nhom 26 - chay kiem thu tren GitHub Actions.
+# Dat file nay tai .github/workflows/kiem-thu.yml o goc kho cua nhom.
+name: Kiem thu Nhom 26
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  kiem-thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: bai
+      - uses: actions/checkout@v4
+        with:
+          repository: spring-projects/spring-petclinic
+          ref: 500158f732419217507c7656904b8e6aa1bcc0d6
+          path: petclinic
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Ap ban sua loi va chep test
+        working-directory: petclinic
+        run: |
+          git apply --ignore-whitespace ../bai/BoSung_Nhom26/sua_loi.patch
+          mkdir -p src/test/resources
+          cp ../bai/BoSung_Nhom26/test/owner/*.java src/test/java/org/springframework/samples/petclinic/owner/
+          cp ../bai/BoSung_Nhom26/test/vet/*.java src/test/java/org/springframework/samples/petclinic/vet/
+          cp ../bai/BoSung_Nhom26/test/junit-platform.properties src/test/resources/
+          cp ../bai/BoSung_Nhom26/build.gradle build.gradle
+      - name: Chay test, JaCoCo va PIT
+        working-directory: petclinic
+        run: ./gradlew test jacocoTestReport pitest --no-daemon
+      - name: Bao do neu co ca FAIL
+        working-directory: petclinic
+        run: |
+          if grep -rlE "<(failure|error) " build/test-results/test; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bao-cao-kiem-thu
+          path: petclinic/build/reports/

@@ -1,2 +1,2 @@
 *.bat text eol=crlf
-*.docx binary
+*.patch text eol=lf

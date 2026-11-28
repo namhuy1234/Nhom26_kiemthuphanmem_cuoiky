@@ -1,0 +1,138 @@
+diff --git a/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java b/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java
+index 8eec021..56e8d8f 100644
+--- a/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java
++++ b/src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java
+@@ -39,7 +39,7 @@ public class NamedEntity extends BaseEntity {
+ 	}
+ 
+ 	public void setName(String name) {
+-		this.name = name;
++		this.name = TextCleaner.trimAllSpaces(name);
+ 	}
+ 
+ 	@Override
+diff --git a/src/main/java/org/springframework/samples/petclinic/model/Person.java b/src/main/java/org/springframework/samples/petclinic/model/Person.java
+index 92ca39a..59d37bb 100644
+--- a/src/main/java/org/springframework/samples/petclinic/model/Person.java
++++ b/src/main/java/org/springframework/samples/petclinic/model/Person.java
+@@ -43,7 +43,7 @@ public class Person extends BaseEntity {
+ 	}
+ 
+ 	public void setFirstName(String firstName) {
+-		this.firstName = firstName;
++		this.firstName = TextCleaner.trimAllSpaces(firstName);
+ 	}
+ 
+ 	public String getLastName() {
+@@ -51,7 +51,7 @@ public class Person extends BaseEntity {
+ 	}
+ 
+ 	public void setLastName(String lastName) {
+-		this.lastName = lastName;
++		this.lastName = TextCleaner.trimAllSpaces(lastName);
+ 	}
+ 
+ }
+diff --git a/src/main/java/org/springframework/samples/petclinic/model/TextCleaner.java b/src/main/java/org/springframework/samples/petclinic/model/TextCleaner.java
+new file mode 100644
+index 0000000..f192727
+--- /dev/null
++++ b/src/main/java/org/springframework/samples/petclinic/model/TextCleaner.java
+@@ -0,0 +1,46 @@
++/*
++ * Copyright 2012-2025 the original author or authors.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package org.springframework.samples.petclinic.model;
++
++/**
++ * Removes leading and trailing white space from user input, including the Unicode spaces
++ * (for example U+00A0) that {@link String#strip()} keeps.
++ */
++public final class TextCleaner {
++
++	private TextCleaner() {
++	}
++
++	public static String trimAllSpaces(String value) {
++		if (value == null) {
++			return null;
++		}
++		int from = 0;
++		int to = value.length();
++		while (from < to && isSpace(value.charAt(from))) {
++			from++;
++		}
++		while (to > from && isSpace(value.charAt(to - 1))) {
++			to--;
++		}
++		return value.substring(from, to);
++	}
++
++	private static boolean isSpace(char c) {
++		return Character.isWhitespace(c) || Character.isSpaceChar(c);
++	}
++
++}
+diff --git a/src/main/java/org/springframework/samples/petclinic/owner/Owner.java b/src/main/java/org/springframework/samples/petclinic/owner/Owner.java
+index fb5eefa..821eb4e 100644
+--- a/src/main/java/org/springframework/samples/petclinic/owner/Owner.java
++++ b/src/main/java/org/springframework/samples/petclinic/owner/Owner.java
+@@ -20,6 +20,7 @@ import java.util.List;
+ import java.util.Objects;
+ 
+ import org.springframework.core.style.ToStringCreator;
++import org.springframework.samples.petclinic.model.TextCleaner;
+ import org.springframework.samples.petclinic.model.Person;
+ import org.springframework.util.Assert;
+ 
+@@ -74,7 +75,7 @@ public class Owner extends Person {
+ 	}
+ 
+ 	public void setAddress(String address) {
+-		this.address = address;
++		this.address = TextCleaner.trimAllSpaces(address);
+ 	}
+ 
+ 	public String getCity() {
+@@ -82,7 +83,7 @@ public class Owner extends Person {
+ 	}
+ 
+ 	public void setCity(String city) {
+-		this.city = city;
++		this.city = TextCleaner.trimAllSpaces(city);
+ 	}
+ 
+ 	public String getTelephone() {
+diff --git a/src/main/java/org/springframework/samples/petclinic/owner/Visit.java b/src/main/java/org/springframework/samples/petclinic/owner/Visit.java
+index b1e280d..b859303 100644
+--- a/src/main/java/org/springframework/samples/petclinic/owner/Visit.java
++++ b/src/main/java/org/springframework/samples/petclinic/owner/Visit.java
+@@ -18,6 +18,7 @@ package org.springframework.samples.petclinic.owner;
+ import java.time.LocalDate;
+ 
+ import org.springframework.format.annotation.DateTimeFormat;
++import org.springframework.samples.petclinic.model.TextCleaner;
+ import org.springframework.samples.petclinic.model.BaseEntity;
+ 
+ import jakarta.persistence.Column;
+@@ -64,7 +65,7 @@ public class Visit extends BaseEntity {
+ 	}
+ 
+ 	public void setDescription(String description) {
+-		this.description = description;
++		this.description = TextCleaner.trimAllSpaces(description);
+ 	}
+ 
+ }
