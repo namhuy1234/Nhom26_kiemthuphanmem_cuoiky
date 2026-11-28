@@ -10,7 +10,7 @@ Thành viên: Trần Tấn Khải (nhóm trưởng), Đặng Nam Huy, Trần H�
 | JDK | 17 (đã kiểm chứng với Eclipse Temurin 17.0.20) |
 | Gradle | Wrapper 9.5.1 đi kèm mã nguồn |
 | jqwik | 1.8.2 |
-| Spring Boot | 4.1.0 (JUnit 5, Mockito, MockMvc, H2) |
+| Spring Boot | 4.1.0 (JUnit 6.0.3, Mockito, MockMvc, H2) |
 
 ## 2. Cách nhanh nhất: chạy script
 Thư mục `GoiChayKiemThu_Nhom26` (đặt cạnh README này) chứa 4 file test, `junit-platform.properties`,
