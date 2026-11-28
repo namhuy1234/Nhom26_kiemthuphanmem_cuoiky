@@ -3,6 +3,15 @@
 Học phần Kiểm thử phần mềm – GVHD: ThS. Nguyễn Thế Lâm.
 Thành viên: Trần Tấn Khải (nhóm trưởng), Đặng Nam Huy, Trần Hữu Phan Lâm, Hoàng Thăng Long.
 
+## Nội dung kho
+| Thư mục / file | Nội dung |
+|---|---|
+| `GoiChayKiemThu_Nhom26/` | Bộ kiểm thử trên **mã gốc**: P1–P22, B01–B20, `build.gradle` và script chạy. |
+| `BoSung_Nhom26/` | Bản sửa lỗi, test bổ sung, kiểm thử đột biến PIT và script chạy. |
+| `.github/workflows/` | GitHub Actions chạy kiểm thử trên bản đã sửa. |
+
+Kho chỉ chứa phần của nhóm. Mã nguồn Spring PetClinic được script tải về từ kho gốc đúng commit.
+
 ## 1. Phiên bản đã khóa
 | Thành phần | Phiên bản |
 |---|---|
@@ -12,10 +21,11 @@ Thành viên: Trần Tấn Khải (nhóm trưởng), Đặng Nam Huy, Trần H�
 | jqwik | 1.8.2 |
 | Spring Boot | 4.1.0 (JUnit 5, Mockito, MockMvc, H2) |
 
-## 2. Cách nhanh nhất: chạy script
-Thư mục `GoiChayKiemThu_Nhom26` (đặt cạnh README này) chứa 4 file test, `junit-platform.properties`,
-`build.gradle` đã cấu hình sẵn và script `chay_kiem_thu_nhom26.bat`.
-1. Cài JDK 17 và đặt biến `JAVA_HOME`; cài Git (hoặc đặt file `spring-petclinic.zip` của commit trên cạnh script).
+## 2. Cách nhanh nhất: chạy script trên mã gốc
+Thư mục `GoiChayKiemThu_Nhom26` chứa 4 file test, `junit-platform.properties`, `build.gradle`
+đã cấu hình sẵn và script `chay_kiem_thu_nhom26.bat`.
+1. Cài JDK 17 và đặt biến `JAVA_HOME` (script này chỉ tự tìm JDK ở `C:\Program Files\Eclipse Adoptium`);
+   cài Git (hoặc đặt file `spring-petclinic.zip` của commit trên cạnh script).
 2. Nhấp đúp `chay_kiem_thu_nhom26.bat`. Script tự lấy mã nguồn đúng commit vào thư mục `run`, chép file
    của nhóm vào, chạy Gradle với các thiết lập tránh lỗi trên Windows, rồi gom báo cáo vào thư mục `ket_qua`.
    Script chỉ làm việc trên bản sao trong `run`, không đụng tới mã nguồn khác.
@@ -66,8 +76,8 @@ rồi chạy `.\gradlew.bat --init-script outbuild.gradle test jacocoTestReport`
 Kết quả: `build\reports\tests\test\index.html`, `build\test-results\test\TEST-*.xml`,
 `build\reports\jacoco\test\html\index.html`.
 
-## 5. Kết quả lần chạy cuối (25/11/2026)
-- Toàn dự án: 123 ca, 5 FAIL, 4 bỏ qua (test MySQL/PostgreSQL cần Docker); SUCCESSFUL in 2m 53s.
+## 5. Kết quả trên mã gốc (27/11/2026)
+- Toàn dự án: 123 ca, 5 FAIL, 4 bỏ qua (test MySQL/PostgreSQL cần Docker).
 - Của nhóm: 42 ca (22 property + 20 kịch bản hành vi). FAIL: P19, P20, P21, B11, B12.
 - 3 lỗi của hệ thống, cùng mức S3 – Medium, độ ưu tiên mức 2:
   - DEF-01: tên chủ nuôi chỉ gồm U+00A0 vẫn được lưu (P19, B12).
@@ -87,3 +97,53 @@ Thêm seed vào annotation rồi chạy riêng lớp `HypothesisPropertyTests`:
 ```
 Lưu ý: phản ví dụ còn được lưu trong `build\.jqwik-database`, nhưng thư mục này mất khi chạy
 `gradlew clean`; seed ở trên là cách tái lập chắc chắn nhất.
+
+## 7. Phần bổ sung (`BoSung_Nhom26`)
+
+### Chạy
+Cần Windows, JDK 17, Git và Internet. Script tự tìm JDK 17, không cần đặt `JAVA_HOME`.
+Mở CMD tại thư mục `BoSung_Nhom26`:
+```bat
+.\chay_bo_sung_nhom26.bat
+.\chay_bo_sung_nhom26.bat goc
+.\chay_bo_sung_nhom26.bat pit
+```
+Lệnh đầu chạy trên mã đã sửa, `goc` chạy trên mã gốc, `pit` thêm kiểm thử đột biến.
+Kết quả nằm trong thư mục `ket_qua`.
+
+`thu_web.py` (cần Python 3) đo thử hiệu năng và kiểm tra bảo mật, chạy khi ứng dụng web đang mở ở cổng 8080.
+
+### Sửa lỗi (`sua_loi.patch`)
+Thêm lớp `TextCleaner` để cắt khoảng trắng ở hai đầu, kể cả U+00A0, khi gán tên, họ, địa chỉ,
+thành phố và mô tả khám. Bản sửa xử lý DEF-01, DEF-02, DEF-03 và lỗi phát hiện thêm: họ, địa chỉ,
+thành phố, mô tả khám cũng nhận khoảng trắng Unicode.
+
+### Test bổ sung
+| Mã | Nội dung |
+|---|---|
+| P23–P26 | Số điện thoại, ngày sinh ở form sửa, cắt khoảng trắng, thêm và tìm thú cưng |
+| P27–P29 | Giới hạn độ dài địa chỉ 255, thành phố 80, mô tả khám 255 |
+| P30–P34 | Khoảng trắng Unicode ở các trường khác, trùng tên ở form sửa |
+| P35 | Property có trạng thái (Action Chains) |
+| V01–V04 | Module vet |
+| S01–S03 | XSS, SQL injection, gửi kèm id để ghi đè |
+
+### Kết quả
+| Hạng mục | Kết quả |
+|---|---|
+| Mã gốc, đủ test mới | 143 ca, 12 FAIL, 4 bỏ qua |
+| Mã đã sửa | 143 ca, 0 FAIL, 4 bỏ qua |
+| Độ bao phủ package owner (mã đã sửa) | dòng 246/251 = 98,0 %, nhánh 95/110 = 86,4 % |
+| PIT, 3 lớp property cũ | phát hiện 61/165 đột biến (37 %) |
+| PIT, thêm 2 lớp property mới | phát hiện 70/165 đột biến (42 %) |
+
+PIT chỉ tính các lớp property, không tính kịch bản hành vi và test có sẵn của dự án.
+
+GitHub Actions đã chạy thành công (xem thẻ **Actions**).
+
+## 8. Chưa làm được
+- Còn 15/110 nhánh của package owner chưa phủ.
+- Chưa kiểm thử với MySQL và PostgreSQL trên máy của nhóm (Docker chưa bật).
+- Chưa gửi báo cáo lỗi lên kho Spring PetClinic.
+- Mới ghi nhận, chưa sửa: `/actuator/env` truy cập được, thiếu header bảo mật và mã chống CSRF;
+  trang kết quả tìm chủ nuôi bị tràn ngang trên màn hình điện thoại.
