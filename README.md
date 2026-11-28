@@ -66,7 +66,7 @@ rồi chạy `.\gradlew.bat --init-script outbuild.gradle test jacocoTestReport`
 Kết quả: `build\reports\tests\test\index.html`, `build\test-results\test\TEST-*.xml`,
 `build\reports\jacoco\test\html\index.html`.
 
-## 5. Kết quả lần chạy cuối (23/11/2026)
+## 5. Kết quả lần chạy cuối (25/11/2026)
 - Toàn dự án: 123 ca, 5 FAIL, 4 bỏ qua (test MySQL/PostgreSQL cần Docker); SUCCESSFUL in 2m 53s.
 - Của nhóm: 42 ca (22 property + 20 kịch bản hành vi). FAIL: P19, P20, P21, B11, B12.
 - 3 lỗi của hệ thống, cùng mức S3 – Medium, độ ưu tiên mức 2:
