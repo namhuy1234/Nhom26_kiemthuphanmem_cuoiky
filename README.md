@@ -142,10 +142,9 @@ PIT chỉ tính các lớp property, không tính kịch bản hành vi và test
 GitHub Actions đã chạy thành công (xem thẻ **Actions**).
 
 ## 8. Kiểm thử sơ bộ
-Nhóm làm kiểm thử sơ bộ trong hai ngày:
-- 11/11/2026: rà soát các ca kiểm thử nhập tên chủ nuôi và tên thú cưng, tập trung vào tên chỉ chứa
+Nhóm thực hiện đề tài từ ngày 16/10/2026 đến ngày 28/11/2026. Trong vòng cuối kỳ có hai ngày nhóm làm
+kiểm thử sơ bộ:
+- 23/11/2026: rà soát các ca kiểm thử nhập tên chủ nuôi và tên thú cưng, tập trung vào tên chỉ chứa
   khoảng trắng và tên có dấu cách ở đầu hoặc cuối.
-- 12/11/2026: đối chiếu kết quả kiểm thử với cách hệ thống hiển thị dữ liệu trên giao diện, rồi biên tập
+- 28/11/2026: đối chiếu kết quả kiểm thử với cách hệ thống hiển thị dữ liệu trên giao diện, rồi biên tập
   phần mô tả lỗi (dữ liệu đầu vào, các bước tái hiện, kết quả mong đợi, kết quả thực tế).
-
-Số liệu ở mục 5 và mục 7 lấy từ những lần chạy sau hai ngày này.
