@@ -13,8 +13,8 @@ Thành viên: Trần Tấn Khải (nhóm trưởng), Đặng Nam Huy, Trần H�
 | Spring Boot | 4.1.0 (JUnit 6.0.3, Mockito, MockMvc, H2) |
 
 ## 2. Cách nhanh nhất: chạy script
-Thư mục `GoiChayKiemThu_Nhom26` (đặt cạnh README này) chứa 4 file test, `junit-platform.properties`,
-`build.gradle` đã cấu hình sẵn và script `chay_kiem_thu_nhom26.bat`.
+Thư mục `GoiChayKiemThu_Nhom26` (chứa chính README này) có 4 file test và `junit-platform.properties`
+trong `test\`, cùng `build.gradle` đã cấu hình sẵn và script `chay_kiem_thu_nhom26.bat`.
 1. Cài JDK 17 và đặt biến `JAVA_HOME`; cài Git (hoặc đặt file `spring-petclinic.zip` của commit trên cạnh script).
 2. Nhấp đúp `chay_kiem_thu_nhom26.bat`. Script tự lấy mã nguồn đúng commit vào thư mục `run`, chép file
    của nhóm vào, chạy Gradle với các thiết lập tránh lỗi trên Windows, rồi gom báo cáo vào thư mục `ket_qua`.
@@ -66,7 +66,7 @@ rồi chạy `.\gradlew.bat --init-script outbuild.gradle test jacocoTestReport`
 Kết quả: `build\reports\tests\test\index.html`, `build\test-results\test\TEST-*.xml`,
 `build\reports\jacoco\test\html\index.html`.
 
-## 5. Kết quả lần chạy cuối (23/11/2026)
+## 5. Kết quả lần chạy cuối
 - Toàn dự án: 123 ca, 5 FAIL, 4 bỏ qua (test MySQL/PostgreSQL cần Docker); SUCCESSFUL in 2m 53s.
 - Của nhóm: 42 ca (22 property + 20 kịch bản hành vi). FAIL: P19, P20, P21, B11, B12.
 - 3 lỗi của hệ thống, cùng mức S3 – Medium, độ ưu tiên mức 2:

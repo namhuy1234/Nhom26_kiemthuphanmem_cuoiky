@@ -76,7 +76,7 @@ rồi chạy `.\gradlew.bat --init-script outbuild.gradle test jacocoTestReport`
 Kết quả: `build\reports\tests\test\index.html`, `build\test-results\test\TEST-*.xml`,
 `build\reports\jacoco\test\html\index.html`.
 
-## 5. Kết quả trên mã gốc (27/11/2026)
+## 5. Kết quả trên mã gốc
 - Toàn dự án: 123 ca, 5 FAIL, 4 bỏ qua (test MySQL/PostgreSQL cần Docker).
 - Của nhóm: 42 ca (22 property + 20 kịch bản hành vi). FAIL: P19, P20, P21, B11, B12.
 - 3 lỗi của hệ thống, cùng mức S3 – Medium, độ ưu tiên mức 2:
@@ -140,3 +140,12 @@ thành phố, mô tả khám cũng nhận khoảng trắng Unicode.
 PIT chỉ tính các lớp property, không tính kịch bản hành vi và test có sẵn của dự án.
 
 GitHub Actions đã chạy thành công (xem thẻ **Actions**).
+
+## 8. Kiểm thử sơ bộ
+Nhóm làm kiểm thử sơ bộ trong hai ngày:
+- 11/11/2026: rà soát các ca kiểm thử nhập tên chủ nuôi và tên thú cưng, tập trung vào tên chỉ chứa
+  khoảng trắng và tên có dấu cách ở đầu hoặc cuối.
+- 12/11/2026: đối chiếu kết quả kiểm thử với cách hệ thống hiển thị dữ liệu trên giao diện, rồi biên tập
+  phần mô tả lỗi (dữ liệu đầu vào, các bước tái hiện, kết quả mong đợi, kết quả thực tế).
+
+Số liệu ở mục 5 và mục 7 lấy từ những lần chạy sau hai ngày này.
