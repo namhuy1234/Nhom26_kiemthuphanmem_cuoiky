@@ -141,9 +141,9 @@ PIT chỉ tính các lớp property, không tính kịch bản hành vi và test
 
 GitHub Actions đã chạy thành công (xem thẻ **Actions**).
 
-## 8. Kiểm thử sơ bộ
+## 8. Kiểm thử
 Nhóm thực hiện đề tài từ ngày 16/10/2026 đến ngày 28/11/2026. Trong vòng cuối kỳ có hai ngày nhóm làm
-kiểm thử sơ bộ:
+kiểm thử:
 - 23/11/2026: rà soát các ca kiểm thử nhập tên chủ nuôi và tên thú cưng, tập trung vào tên chỉ chứa
   khoảng trắng và tên có dấu cách ở đầu hoặc cuối.
 - 28/11/2026: đối chiếu kết quả kiểm thử với cách hệ thống hiển thị dữ liệu trên giao diện, rồi biên tập
