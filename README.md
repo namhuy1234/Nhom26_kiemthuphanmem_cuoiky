@@ -140,10 +140,3 @@ thành phố, mô tả khám cũng nhận khoảng trắng Unicode.
 PIT chỉ tính các lớp property, không tính kịch bản hành vi và test có sẵn của dự án.
 
 GitHub Actions đã chạy thành công (xem thẻ **Actions**).
-
-## 8. Chưa làm được
-- Còn 15/110 nhánh của package owner chưa phủ.
-- Chưa kiểm thử với MySQL và PostgreSQL trên máy của nhóm (Docker chưa bật).
-- Chưa gửi báo cáo lỗi lên kho Spring PetClinic.
-- Mới ghi nhận, chưa sửa: `/actuator/env` truy cập được, thiếu header bảo mật và mã chống CSRF;
-  trang kết quả tìm chủ nuôi bị tràn ngang trên màn hình điện thoại.
